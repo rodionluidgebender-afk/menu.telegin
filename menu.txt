@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Меню — ИП Телегин А.Р.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;background:#fbf3ea;color:#3a2a22;line-height:1.6;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#f2a65a 0%,#e07a5f 55%,#d1603d 100%);color:#fff;text-align:center;padding:60px 20px 50px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.18) 0%,transparent 55%);animation:shimmer 9s ease-in-out infinite;}
+@keyframes shimmer{0%,100%{transform:rotate(0)}50%{transform:rotate(180deg)}}
+.hero h1{font-family:'Playfair Display',serif;font-size:3em;margin-bottom:6px;position:relative;letter-spacing:2px;}
+.hero .slogan{font-size:1.15em;font-weight:300;opacity:.95;position:relative;font-style:italic;}
+.hero .subtitle{font-size:1em;opacity:.9;font-weight:400;position:relative;margin-top:8px;}
+.hero .contact{margin-top:12px;font-size:1em;position:relative;}
+.hero .contact a{color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.5);}
+.hero .delivery-tag{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);padding:7px 20px;border-radius:30px;font-size:.9em;font-weight:600;position:relative;}
+.gold-line{width:90px;height:3px;background:linear-gradient(90deg,transparent,#e9b44c,transparent);margin:14px auto;position:relative;}
+
+/* TABS */
+.tab-nav{display:flex;justify-content:center;background:#fff8f0;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(217,108,71,.12);border-bottom:1px solid #eadbc8;flex-wrap:wrap;}
+.tab-btn{padding:18px 30px;border:none;background:transparent;color:#a08573;font-family:'Montserrat',sans-serif;font-size:.92em;font-weight:600;cursor:pointer;transition:all .3s ease;position:relative;letter-spacing:.5px;text-transform:uppercase;}
+.tab-btn:hover{color:#d1603d;background:rgba(217,108,71,.06);}
+.tab-btn.active{color:#b5502f;}
+.tab-btn.active::after{content:'';position:absolute;bottom:0;left:20%;width:60%;height:3px;background:#d96c47;border-radius:3px 3px 0 0;}
+.tab-btn .tab-icon{display:block;font-size:1.5em;margin-bottom:4px;}
+
+/* SECTIONS */
+.menu-section{display:none;max-width:1100px;margin:0 auto;padding:40px 20px 60px;animation:fadeIn .5s ease;}
+.menu-section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.section-header{text-align:center;margin-bottom:40px;}
+.section-header h2{font-family:'Playfair Display',serif;font-size:2.2em;color:#3a2a22;margin-bottom:8px;}
+.section-header p{color:#8a7668;font-size:1em;font-weight:300;}
+.section-header .divider{width:60px;height:3px;background:#d96c47;margin:12px auto;border-radius:2px;}
+
+/* CATEGORY */
+.category-block{margin-bottom:45px;}
+.category-title{font-family:'Playfair Display',serif;font-size:1.5em;color:#3a2a22;margin-bottom:8px;padding-bottom:10px;border-bottom:2px solid #eadbc8;display:flex;align-items:center;gap:12px;}
+.category-sub{font-size:.9em;color:#a08573;font-weight:300;font-style:italic;margin:-4px 0 20px;}
+.category-title .cat-icon{font-size:1.2em;}
+
+/* GRID + CARDS */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;}
+.menu-card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 14px rgba(217,108,71,.07);transition:all .3s ease;border:1px solid rgba(217,108,71,.1);position:relative;overflow:hidden;}
+.menu-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,#e07a5f,#e9b44c);opacity:0;transition:opacity .3s ease;}
+.menu-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(217,108,71,.16);}
+.menu-card:hover::before{opacity:1;}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.card-name{font-weight:700;font-size:1.05em;color:#3a2a22;flex:1;padding-right:10px;}
+.card-price{background:linear-gradient(135deg,#d96c47,#b5502f);color:#fff;padding:6px 14px;border-radius:20px;font-weight:700;font-size:.95em;white-space:nowrap;}
+.card-weight{font-size:.8em;color:rgba(255,255,255,.8);font-weight:400;margin-left:4px;}
+.card-ingredients{font-size:.85em;color:#8a7668;font-weight:300;line-height:1.5;}
+.card-ingredients span{color:#5a463a;}
+
+/* BADGES */
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.7em;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.badge-new{background:#eaf6ec;color:#3a8a4a;}
+.badge-popular{background:#fff0e6;color:#d96c47;}
+.badge-chef{background:#fbe9e7;color:#b5502f;}
+
+/* COMBO (ланчи) */
+.combo-section{background:linear-gradient(135deg,#3a2a22,#5a3a2a);border-radius:22px;padding:35px;margin-bottom:30px;color:#fff;}
+.combo-section h3{font-family:'Playfair Display',serif;font-size:1.6em;margin-bottom:8px;color:#e9b44c;}
+.combo-section p{opacity:.75;margin-bottom:20px;font-weight:300;}
+.combo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px;}
+.combo-card{background:rgba(255,255,255,.07);border-radius:14px;padding:20px;border:1px solid rgba(233,180,76,.2);transition:all .3s ease;}
+.combo-card:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);}
+.combo-card .combo-name{font-weight:600;font-size:1em;margin-bottom:6px;}
+.combo-card .combo-desc{font-size:.85em;opacity:.65;font-weight:300;margin-bottom:10px;}
+.combo-card .combo-price{color:#e9b44c;font-weight:700;font-size:1.15em;}
+
+/* DRINKS */
+.drinks-block{background:#fff;border:2px dashed #e07a5f;border-radius:18px;padding:25px 30px;margin-bottom:40px;text-align:center;}
+.drinks-block h4{font-family:'Playfair Display',serif;font-size:1.3em;color:#b5502f;margin-bottom:14px;}
+.drink-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+.drink-tag{background:#fbf3ea;border:1px solid #eadbc8;color:#5a463a;padding:8px 16px;border-radius:30px;font-size:.88em;font-weight:500;transition:all .25s ease;}
+.drink-tag:hover{background:#d96c47;color:#fff;border-color:#d96c47;transform:translateY(-2px);}
+
+/* NOTE / DESERTS */
+.note-block{background:linear-gradient(135deg,#fff0e6,#fbe9e7);border-left:4px solid #d96c47;border-radius:0 14px 14px 0;padding:20px 24px;margin:25px 0;font-size:.95em;color:#5a463a;}
+.note-block strong{color:#b5502f;}
+
+/* DELIVERY */
+.delivery-block{background:linear-gradient(135deg,#d96c47,#b5502f);border-radius:22px;padding:35px;margin:40px 0;color:#fff;text-align:center;position:relative;overflow:hidden;}
+.delivery-block::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:radial-gradient(circle,rgba(233,180,76,.25) 0%,transparent 70%);border-radius:50%;}
+.delivery-content{position:relative;z-index:2;}
+.delivery-icon{font-size:2.5em;margin-bottom:12px;display:block;}
+.delivery-block h3{font-family:'Playfair Display',serif;font-size:1.7em;color:#fff;margin-bottom:10px;}
+.delivery-block p{font-size:1em;opacity:.92;font-weight:300;max-width:600px;margin:0 auto;}
+.delivery-highlight{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:8px 20px;margin-top:15px;font-weight:600;color:#fff;}
+
+/* PERSONAL */
+.personal-block{background:#fff;border:2px solid #e07a5f;border-radius:22px;padding:40px;margin:40px 0;text-align:center;position:relative;}
+.personal-block::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#d96c47,#e9b44c,#d96c47);border-radius:22px 22px 0 0;}
+.personal-icon{font-size:2.5em;margin-bottom:12px;display:block;}
+.personal-block h3{font-family:'Playfair Display',serif;font-size:1.7em;color:#3a2a22;margin-bottom:15px;}
+.personal-block p{font-size:1em;color:#5a463a;font-weight:300;max-width:720px;margin:0 auto 20px;line-height:1.7;}
+.personal-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;max-width:760px;margin:25px auto;text-align:left;}
+.personal-feature{display:flex;align-items:flex-start;gap:10px;padding:14px;background:#fbf3ea;border-radius:12px;border-left:3px solid #d96c47;}
+.personal-feature .feat-icon{font-size:1.3em;flex-shrink:0;}
+.personal-feature .feat-text{font-size:.9em;color:#5a463a;line-height:1.4;}
+.personal-feature .feat-text strong{display:block;color:#b5502f;margin-bottom:3px;}
+
+/* CONTACTS */
+.contact-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin-top:20px;}
+.contact-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:50px;text-decoration:none;font-weight:600;font-size:.95em;transition:all .3s ease;color:#fff;}
+.contact-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(217,108,71,.3);}
+.contact-btn .btn-icon{font-size:1.3em;}
+.btn-whatsapp{background:linear-gradient(135deg,#25D366,#128C7E);}
+.btn-telegram{background:linear-gradient(135deg,#2AABEE,#229ED9);}
+.btn-vk{background:linear-gradient(135deg,#4C75A3,#3B5998);}
+.btn-phone{background:linear-gradient(135deg,#d96c47,#b5502f);}
+
+/* DISCLAIMER */
+.disclaimer{background:#fff8f0;border:1px dashed #d96c47;border-radius:16px;padding:22px 26px;margin:40px 0 0;text-align:center;color:#5a463a;font-size:.98em;}
+.disclaimer strong{color:#b5502f;}
+
+/* FOOTER */
+.footer{background:#3a2a22;color:#d9c3b3;text-align:center;padding:35px 20px;font-size:.9em;}
+.footer .footer-name{font-family:'Playfair Display',serif;font-size:1.3em;color:#e9b44c;margin-bottom:8px;}
+.footer a{color:#e9b44c;text-decoration:none;}
+.footer .footer-contacts{margin-top:12px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.footer .footer-contacts a{color:#d9c3b3;font-size:.9em;transition:color .3s;}
+.footer .footer-contacts a:hover{color:#e9b44c;}
+.footer .footer-note{margin-top:12px;font-size:.85em;opacity:.7;font-weight:300;}
+
+@media(max-width:768px){
+.hero h1{font-size:2em;}.tab-btn{padding:14px 16px;font-size:.78em;}.tab-btn .tab-icon{font-size:1.2em;}
+.menu-grid{grid-template-columns:1fr;}.section-header h2{font-size:1.7em;}.combo-grid{grid-template-columns:1fr;}
+.personal-features{grid-template-columns:1fr!important;}.contact-buttons{flex-direction:column;align-items:center;}
+.contact-btn{width:100%;max-width:300px;justify-content:center;}}
+@media(max-width:480px){.tab-btn{padding:12px 12px;font-size:.72em;}}
+
+.menu-card{opacity:0;transform:translateY(20px);animation:cardAppear .5s ease forwards;}
+.menu-card:nth-child(1){animation-delay:.05s}.menu-card:nth-child(2){animation-delay:.1s}.menu-card:nth-child(3){animation-delay:.15s}.menu-card:nth-child(4){animation-delay:.2s}.menu-card:nth-child(5){animation-delay:.25s}.menu-card:nth-child(6){animation-delay:.3s}.menu-card:nth-child(7){animation-delay:.35s}.menu-card:nth-child(8){animation-delay:.4s}
+@keyframes cardAppear{to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<h1>🍽️ Меню</h1>
+<div class="gold-line"></div>
+<p class="slogan">«Готовим так, будто для себя»</p>
+<p class="subtitle">ИП Телегин Артём Романович</p>
+<p class="contact">📞 <a href="tel:+79528100400">+7 (952) 810-04-00</a> — для заказа</p>
+<div class="delivery-tag">🚗 Доставка для заведений — от 3 000 ₽</div>
+</div>
+
+<nav class="tab-nav">
+<button class="tab-btn active" onclick="showTab('coffee')"><span class="tab-icon">☕</span>Для кофеен</button>
+<button class="tab-btn" onclick="showTab('office')"><span class="tab-icon">🏢</span>Для офисов</button>
+<button class="tab-btn" onclick="showTab('hotel')"><span class="tab-icon">🏨</span>Для мини-отелей</button>
+<button class="tab-btn" onclick="showTab('all')"><span class="tab-icon">🍽️</span>Всё меню</button>
+</nav>
+
+<!-- ===== КОФЕЙНИ ===== -->
+<div id="coffee" class="menu-section active">
+<div class="section-header"><h2>Меню для кофеен</h2><div class="divider"></div><p>Завтраки, сэндвичи и десерты, которые собирают гостей у окна</p></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🌅</span>Завтраки</h3><p class="category-sub">Просыпаться вкусно — наше дело</p>
+<div class="menu-grid">
+<div class="menu-card"><span class="badge badge-popular">Хит</span><div class="card-header"><div class="card-name">Шакшука</div><div class="card-price">220р <span class="card-weight">/ 250гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Яйца, брынза, зелень, помидоры, болгарский перец, лук, чеснок, специи</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Яичница с беконом и драником</div><div class="card-price">240р <span class="card-weight">/ 250гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Яйца, бекон, картошка, мука, лук</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сырники со сметаной (2 шт)</div><div class="card-price">150р <span class="card-weight">/ 120гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Творог, яйца, мука, сахар, сметана</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сырники со сметаной (3 шт)</div><div class="card-price">180р <span class="card-weight">/ 190гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Творог, яйца, мука, сахар, сметана</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Творожная запеканка</div><div class="card-price">180р <span class="card-weight">/ 160гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Творог, яйца, мука, вишня, сметана</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Блины с ветчиной и сыром</div><div class="card-price">160р <span class="card-weight">/ 200гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, яйца, молоко, ветчина, сыр, масло сливочное</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Блины с курицей, грибами и сыром</div><div class="card-price">170р <span class="card-weight">/ 200гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, яйца, молоко, сливочное масло, грибы, лук, курица, сыр</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🥪</span>Сэндвичи</h3><p class="category-sub">Собрано за минуту — съедено с удовольствием</p>
+<div class="menu-grid">
+<div class="menu-card"><span class="badge badge-popular">Хит</span><div class="card-header"><div class="card-name">Сэндвич «Цезарь»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, соус «Цезарь», пекинская капуста, томаты, курица, сыр</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Пепперони»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, колбаса «Пепперони», томаты, сыр, жареный лук-фри, белый соус</div></div>
+<div class="menu-card"><span class="badge badge-new">Новинка</span><div class="card-header"><div class="card-name">Сэндвич «Том Ям»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, соус «Том Ям», курица, пекинская капуста, томаты, сыр</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Ветчина и сыр»</div><div class="card-price">140р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, ветчина, сыр, горчичный соус, огурцы, томаты</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Буженина»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, буженина, горчичный соус, маринованные огурцы, томаты</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🍰</span>Десерты</h3><p class="category-sub">Финал, ради которого возвращаются</p>
+<div class="menu-grid">
+<div class="menu-card"><span class="badge badge-chef">Шеф рекомендует</span><div class="card-header"><div class="card-name">Чизкейк «Сан-Себастьян»</div><div class="card-price">190р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Сливки, яйца, творожный сыр, ваниль, крахмал, сахар</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Брауни с солёной карамелью</div><div class="card-price">170р <span class="card-weight">/ 130гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Шоколад, сливочное масло, какао, яйца, сахар, сливки, соль</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Меренговый рулет</div><div class="card-price">180р <span class="card-weight">/ 130гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Сахар, яйца, крахмал, творожный сыр, сливки, чёрная смородина, лаванда</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Лимонный пирог</div><div class="card-price">170р <span class="card-weight">/ 150гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, сливочное масло, яйца, лимон, сахар</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Морковный торт</div><div class="card-price">160р <span class="card-weight">/ 160гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, сахар, морковь, яйца, корица, орехи, разрыхлитель, творожный сыр, сливки, ананас</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Маковый торт</div><div class="card-price">160р <span class="card-weight">/ 150гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мак, яйца, сахар, мука, сливки, ваниль, сахарный сироп, коньяк</div></div>
+</div>
+<div class="note-block">🍰 <strong>Десерты — отдельная история.</strong> Мы готовы собрать большой спектр десертов под ваше заведение: от нежной классики до авторских новинок. Состав, подачу и объём обсудим отдельно.</div>
+</div>
+
+<div class="delivery-block"><div class="delivery-content"><span class="delivery-icon">🚗</span><h3>Доставка для вашего заведения</h3><p>Осуществляем доставку готовых блюд напрямую в вашу кофейню. Свежее, горячее, вовремя — каждый день.</p><div class="delivery-highlight">Минимальный заказ на доставку — от 3 000 ₽</div></div></div>
+
+<div class="personal-block"><span class="personal-icon">✨</span><h3>Персональное меню под ваше заведение</h3>
+<p>Мы готовы так же обсудить индивидуальное меню и удобное время поставки. Если вам нужны блюда, которых нет в нашем стандартном списке — добавим их специально для вас: учтём концепцию заведения, пожелания гостей и сезонность продуктов.</p>
+<div class="personal-features">
+<div class="personal-feature"><span class="feat-icon">📋</span><div class="feat-text"><strong>Индивидуальное меню</strong>Разработаем позиции под вас</div></div>
+<div class="personal-feature"><span class="feat-icon">🚚</span><div class="feat-text"><strong>Удобное время поставки</strong>Подстроим график под ваш ритм</div></div>
+<div class="personal-feature"><span class="feat-icon">🎯</span><div class="feat-text"><strong>Под концепцию заведения</strong>Стиль, аудитория, формат</div></div>
+<div class="personal-feature"><span class="feat-icon">🤝</span><div class="feat-text"><strong>Гибкие условия</strong>Объёмы, график и оплата как удобно</div></div>
+</div>
+<p style="margin-top:25px;font-weight:500;color:#b5502f;">Свяжитесь с нами — обсудим ваш проект и подготовим предложение:</p>
+<div class="contact-buttons">
+<a href="https://wa.me/79528100400" target="_blank" class="contact-btn btn-whatsapp"><span class="btn-icon">💬</span>WhatsApp</a>
+<a href="https://t.me/+79528100400" target="_blank" class="contact-btn btn-telegram"><span class="btn-icon">✈️</span>Telegram</a>
+<a href="https://vk.com/" target="_blank" class="contact-btn btn-vk"><span class="btn-icon">🔵</span>ВКонтакте</a>
+<a href="tel:+79528100400" class="contact-btn btn-phone"><span class="btn-icon">📞</span>+7 (952) 810-04-00</a>
+</div></div>
+
+<div class="disclaimer">🌿 <strong>Это ещё не всё.</strong> Наше меню живёт и растёт: блюда постоянно обновляются и дополняются. Актуальный список уточняйте при заказе.</div>
+</div>
+
+<!-- ===== ОФИСЫ ===== -->
+<div id="office" class="menu-section">
+<div class="section-header"><h2>Меню для офисов</h2><div class="divider"></div><p>Обеды, после которых хочется работать, а не спать</p></div>
+
+<div class="combo-section"><h3>🍱 Бизнес-ланчи</h3><p>Комплексные обеды по специальной цене — суп + основное блюдо + напиток на выбор</p>
+<div class="combo-grid">
+<div class="combo-card"><div class="combo-name">Ланч «Классический»</div><div class="combo-desc">Куриный суп с лапшой + Пюре с котлетой куриной + напиток на выбор</div><div class="combo-price">390р</div></div>
+<div class="combo-card"><div class="combo-name">Ланч «Сытный»</div><div class="combo-desc">Борщ + Гречка с котлетой и грибным соусом + напиток на выбор</div><div class="combo-price">400р</div></div>
+<div class="combo-card"><div class="combo-name">Ланч «Итальянский»</div><div class="combo-desc">Сырный крем-суп + Макароны «Болоньезе» + напиток на выбор</div><div class="combo-price">440р</div></div>
+<div class="combo-card"><div class="combo-name">Ланч «Премиум»</div><div class="combo-desc">Солянка + Лазанья + напиток на выбор</div><div class="combo-price">540р</div></div>
+</div></div>
+
+<div class="drinks-block"><h4>🥤 Напиток к ланчу — на выбор</h4>
+<div class="drink-tags">
+<span class="drink-tag">Компот «Вишня + чёрная смородина»</span>
+<span class="drink-tag">Компот «Вишня»</span>
+<span class="drink-tag">Компот «Чёрная смородина»</span>
+<span class="drink-tag">Чай облепиховый</span>
+<span class="drink-tag">Чай ягодный</span>
+<span class="drink-tag">Чай травяной</span>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🍲</span>Супы</h3><p class="category-sub">Тот самый вкус, который согревает</p>
+<div class="menu-grid">
+<div class="menu-card"><span class="badge badge-popular">Хит</span><div class="card-header"><div class="card-name">Куриный суп с лапшой</div><div class="card-price">180р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Куриный бульон, домашняя лапша, куриное филе, морковь, лук, зелень, специи</div></div>
+<div class="menu-card"><span class="badge badge-popular">Хит</span><div class="card-header"><div class="card-name">Борщ</div><div class="card-price">190р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Говядина, свёкла, капуста, картофель, морковь, лук, томатная паста, чеснок, сметана, зелень</div></div>
+<div class="menu-card"><span class="badge badge-chef">Шеф рекомендует</span><div class="card-header"><div class="card-name">Солянка мясная</div><div class="card-price">220р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Говядина, колбасы копчёные, солёные огурцы, лук, томатная паста, маслины, лимон, сметана, каперсы</div></div>
+<div class="menu-card"><span class="badge badge-new">Новинка</span><div class="card-header"><div class="card-name">Сырный крем-суп</div><div class="card-price">200р <span class="card-weight">/ 280гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Плавленый сыр, сливки, картофель, морковь, лук, куриный бульон, гренки, зелень</div></div>
+<div class="menu-card"><span class="badge badge-new">Новинка</span><div class="card-header"><div class="card-name">Хашлама</div><div class="card-price">280р <span class="card-weight">/ 350гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Говядина, картофель, баклажаны, томаты, болгарский перец, лук, чеснок, зелень, специи</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🥗</span>Салаты</h3><p class="category-sub">Свежесть, которую видно на тарелке</p>
+<div class="menu-grid">
+<div class="menu-card"><span class="badge badge-popular">Хит</span><div class="card-header"><div class="card-name">Салат «Цезарь»</div><div class="card-price">250р <span class="card-weight">/ 230гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Айсберг, томаты, яйца, сыр, курица, сухари, соус «Цезарь»</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Салат с тунцом</div><div class="card-price">270р <span class="card-weight">/ 230гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Айсберг, томаты, огурцы, тунец, кукуруза, сыр, яйца, соус ореховый</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Салат «Оливье с курицей»</div><div class="card-price">180р <span class="card-weight">/ 210гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Морковь, картофель, горох зелёный, курица, маринованные огурцы, яйца, белый соус</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🍽️</span>Горячие блюда</h3><p class="category-sub">Сытно, честно, по-домашнему</p>
+<div class="menu-grid">
+<div class="menu-card"><span class="badge badge-popular">Хит</span><div class="card-header"><div class="card-name">Лазанья</div><div class="card-price">300р <span class="card-weight">/ 280гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Листы лазаньи, сельдерей, чеснок, лук, морковь, зелень, сыр, томатный соус, свинина, говядина</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Спагетти «Карбонара»</div><div class="card-price">270р <span class="card-weight">/ 270гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Спагетти, бекон, сливки, яйца, пармезан</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Спагетти с куриными тефтелями в грибном соусе</div><div class="card-price">260р <span class="card-weight">/ 270гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Спагетти, курица, лук, яйца, сливки, грибы, чеснок, пармезан</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Картофель по-деревенски с котлетой по-французски</div><div class="card-price">260р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, курица, лук, яйца, томаты, майонез, сыр, маринованные огурцы</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Жареный рис с курицей и яйцом</div><div class="card-price">260р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Рис, яйца, курица, кукуруза, лук зелёный, соевый соус, кунжут, рисовый уксус</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Гречка с котлетой и грибным соусом</div><div class="card-price">250р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Гречневая крупа, курица, яйца, лук, грибы, чеснок, сливки</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Запечённый картофель с бифштексом</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, курица, яйца, лук, бальзамический уксус</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Макароны «Болоньезе»</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Макароны, томатный соус, курица, лук, сельдерей, чеснок, сыр, зелень</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Удон с курицей в кисло-сладком соусе</div><div class="card-price">260р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Лапша удон, курица, пекинская капуста, лук, морковь, болгарский перец, чеснок, кунжут, кисло-сладкий соус</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Пюре с котлетой куриной</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, масло сливочное, молоко, курица, яйца, лук</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Пюре с митболами в томатном соусе</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, томатный соус, свинина, говядина, лук, яйца, молоко, сливочное масло, зелень</div></div>
+</div></div>
+
+<div class="delivery-block"><div class="delivery-content"><span class="delivery-icon">🚗</span><h3>Доставка в офис</h3><p>Ежедневная доставка бизнес-ланчей и комплексных обедов в ваш офис. Горячее, свежее, точно к обеду.</p><div class="delivery-highlight">Минимальный заказ на доставку — от 3 000 ₽</div></div></div>
+
+<div class="personal-block"><span class="personal-icon">✨</span><h3>Персональное меню для вашей компании</h3>
+<p>Мы готовы так же обсудить индивидуальное меню и удобное время поставки. Если сотрудникам нужны блюда, которых нет в нашем стандартном списке — добавим их специально для вас, учтём диетические ограничения и предпочтения коллектива.</p>
+<div class="personal-features">
+<div class="personal-feature"><span class="feat-icon">📋</span><div class="feat-text"><strong>Индивидуальное меню</strong>Позиции по запросу команды</div></div>
+<div class="personal-feature"><span class="feat-icon">🚚</span><div class="feat-text"><strong>Удобное время поставки</strong>Подстроим график под обед</div></div>
+<div class="personal-feature"><span class="feat-icon">🎯</span><div class="feat-text"><strong>Гибкое меню</strong>Ротация блюд, учёт аллергий</div></div>
+<div class="personal-feature"><span class="feat-icon">🤝</span><div class="feat-text"><strong>Корпоративные условия</strong>Объём, график и оплата как удобно</div></div>
+</div>
+<p style="margin-top:25px;font-weight:500;color:#b5502f;">Свяжитесь с нами — обсудим питание для вашей команды:</p>
+<div class="contact-buttons">
+<a href="https://wa.me/79528100400" target="_blank" class="contact-btn btn-whatsapp"><span class="btn-icon">💬</span>WhatsApp</a>
+<a href="https://t.me/+79528100400" target="_blank" class="contact-btn btn-telegram"><span class="btn-icon">✈️</span>Telegram</a>
+<a href="https://vk.com/" target="_blank" class="contact-btn btn-vk"><span class="btn-icon">🔵</span>ВКонтакте</a>
+<a href="tel:+79528100400" class="contact-btn btn-phone"><span class="btn-icon">📞</span>+7 (952) 810-04-00</a>
+</div></div>
+
+<div class="disclaimer">🌿 <strong>Это ещё не всё.</strong> Наше меню живёт и растёт: блюда постоянно обновляются и дополняются. Актуальный список уточняйте при заказе.</div>
+</div>
+
+<!-- ===== ОТЕЛИ ===== -->
+<div id="hotel" class="menu-section">
+<div class="section-header"><h2>Меню для мини-отелей</h2><div class="divider"></div><p>Меню, за которое гости ставят пять звёзд</p></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🌅</span>Завтраки</h3><p class="category-sub">Утро, которое задаёт настроение всему дню</p>
+<div class="menu-grid">
+<div class="menu-card"><span class="badge badge-popular">Хит</span><div class="card-header"><div class="card-name">Шакшука</div><div class="card-price">220р <span class="card-weight">/ 250гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Яйца, брынза, зелень, помидоры, болгарский перец, лук, чеснок, специи</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Яичница с беконом и драником</div><div class="card-price">240р <span class="card-weight">/ 250гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Яйца, бекон, картошка, мука, лук</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сырники со сметаной (2 шт)</div><div class="card-price">150р <span class="card-weight">/ 120гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Творог, яйца, мука, сахар, сметана</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сырники со сметаной (3 шт)</div><div class="card-price">180р <span class="card-weight">/ 190гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Творог, яйца, мука, сахар, сметана</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Творожная запеканка</div><div class="card-price">180р <span class="card-weight">/ 160гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Творог, яйца, мука, вишня, сметана</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Блины с ветчиной и сыром</div><div class="card-price">160р <span class="card-weight">/ 200гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, яйца, молоко, ветчина, сыр, масло сливочное</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Блины с курицей, грибами и сыром</div><div class="card-price">170р <span class="card-weight">/ 200гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, яйца, молоко, сливочное масло, грибы, лук, курица, сыр</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🥪</span>Сэндвичи и закуски</h3><p class="category-sub">Быстро и по-настоящему вкусно</p>
+<div class="menu-grid">
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Цезарь»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, соус «Цезарь», пекинская капуста, томаты, курица, сыр</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Пепперони»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, колбаса «Пепперони», томаты, сыр, жареный лук-фри, белый соус</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Том Ям»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, соус «Том Ям», курица, пекинская капуста, томаты, сыр</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Ветчина и сыр»</div><div class="card-price">140р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, ветчина, сыр, горчичный соус, огурцы, томаты</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Буженина»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, буженина, горчичный соус, маринованные огурцы, томаты</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🍲</span>Супы</h3><p class="category-sub">Тот самый вкус, который согревает</p>
+<div class="menu-grid">
+<div class="menu-card"><span class="badge badge-popular">Хит</span><div class="card-header"><div class="card-name">Куриный суп с лапшой</div><div class="card-price">180р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Куриный бульон, домашняя лапша, куриное филе, морковь, лук, зелень, специи</div></div>
+<div class="menu-card"><span class="badge badge-popular">Хит</span><div class="card-header"><div class="card-name">Борщ</div><div class="card-price">190р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Говядина, свёкла, капуста, картофель, морковь, лук, томатная паста, чеснок, сметана, зелень</div></div>
+<div class="menu-card"><span class="badge badge-chef">Шеф рекомендует</span><div class="card-header"><div class="card-name">Солянка мясная</div><div class="card-price">220р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Говядина, колбасы копчёные, солёные огурцы, лук, томатная паста, маслины, лимон, сметана, каперсы</div></div>
+<div class="menu-card"><span class="badge badge-new">Новинка</span><div class="card-header"><div class="card-name">Сырный крем-суп</div><div class="card-price">200р <span class="card-weight">/ 280гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Плавленый сыр, сливки, картофель, морковь, лук, куриный бульон, гренки, зелень</div></div>
+<div class="menu-card"><span class="badge badge-new">Новинка</span><div class="card-header"><div class="card-name">Хашлама</div><div class="card-price">280р <span class="card-weight">/ 350гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Говядина, картофель, баклажаны, томаты, болгарский перец, лук, чеснок, зелень, специи</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🥗</span>Салаты</h3><p class="category-sub">Свежесть, которую видно на тарелке</p>
+<div class="menu-grid">
+<div class="menu-card"><span class="badge badge-popular">Хит</span><div class="card-header"><div class="card-name">Салат «Цезарь»</div><div class="card-price">250р <span class="card-weight">/ 230гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Айсберг, томаты, яйца, сыр, курица, сухари, соус «Цезарь»</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Салат с тунцом</div><div class="card-price">270р <span class="card-weight">/ 230гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Айсберг, томаты, огурцы, тунец, кукуруза, сыр, яйца, соус ореховый</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Салат «Оливье с курицей»</div><div class="card-price">180р <span class="card-weight">/ 210гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Морковь, картофель, горох зелёный, курица, маринованные огурцы, яйца, белый соус</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🍽️</span>Горячие блюда</h3><p class="category-sub">Сытно, честно, по-домашнему</p>
+<div class="menu-grid">
+<div class="menu-card"><span class="badge badge-chef">Шеф рекомендует</span><div class="card-header"><div class="card-name">Лазанья</div><div class="card-price">300р <span class="card-weight">/ 280гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Листы лазаньи, сельдерей, чеснок, лук, морковь, зелень, сыр, томатный соус, свинина, говядина</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Спагетти «Карбонара»</div><div class="card-price">270р <span class="card-weight">/ 270гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Спагетти, бекон, сливки, яйца, пармезан</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Спагетти с куриными тефтелями в грибном соусе</div><div class="card-price">260р <span class="card-weight">/ 270гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Спагетти, курица, лук, яйца, сливки, грибы, чеснок, пармезан</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Картофель по-деревенски с котлетой по-французски</div><div class="card-price">260р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, курица, лук, яйца, томаты, майонез, сыр, маринованные огурцы</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Жареный рис с курицей и яйцом</div><div class="card-price">260р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Рис, яйца, курица, кукуруза, лук зелёный, соевый соус, кунжут, рисовый уксус</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Гречка с котлетой и грибным соусом</div><div class="card-price">250р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Гречневая крупа, курица, яйца, лук, грибы, чеснок, сливки</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Запечённый картофель с бифштексом</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, курица, яйца, лук, бальзамический уксус</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Макароны «Болоньезе»</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Макароны, томатный соус, курица, лук, сельдерей, чеснок, сыр, зелень</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Удон с курицей в кисло-сладком соусе</div><div class="card-price">260р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Лапша удон, курица, пекинская капуста, лук, морковь, болгарский перец, чеснок, кунжут, кисло-сладкий соус</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Пюре с котлетой куриной</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, масло сливочное, молоко, курица, яйца, лук</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Пюре с митболами в томатном соусе</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, томатный соус, свинина, говядина, лук, яйца, молоко, сливочное масло, зелень</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🍰</span>Десерты</h3><p class="category-sub">Финал, ради которого возвращаются</p>
+<div class="menu-grid">
+<div class="menu-card"><span class="badge badge-chef">Шеф рекомендует</span><div class="card-header"><div class="card-name">Чизкейк «Сан-Себастьян»</div><div class="card-price">190р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Сливки, яйца, творожный сыр, ваниль, крахмал, сахар</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Брауни с солёной карамелью</div><div class="card-price">170р <span class="card-weight">/ 130гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Шоколад, сливочное масло, какао, яйца, сахар, сливки, соль</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Меренговый рулет</div><div class="card-price">180р <span class="card-weight">/ 130гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Сахар, яйца, крахмал, творожный сыр, сливки, чёрная смородина, лаванда</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Лимонный пирог</div><div class="card-price">170р <span class="card-weight">/ 150гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, сливочное масло, яйца, лимон, сахар</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Морковный торт</div><div class="card-price">160р <span class="card-weight">/ 160гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, сахар, морковь, яйца, корица, орехи, разрыхлитель, творожный сыр, сливки, ананас</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Маковый торт</div><div class="card-price">160р <span class="card-weight">/ 150гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мак, яйца, сахар, мука, сливки, ваниль, сахарный сироп, коньяк</div></div>
+</div>
+<div class="note-block">🍰 <strong>Десерты — отдельная история.</strong> Мы готовы собрать большой спектр десертов под ваш отель: от нежной классики до авторских новинок. Состав, подачу и объём обсудим отдельно.</div>
+</div>
+
+<div class="delivery-block"><div class="delivery-content"><span class="delivery-icon">🚗</span><h3>Доставка в отель</h3><p>Ежедневные поставки завтраков, обедов и ужинов для ваших гостей. Свежие продукты, точное время, гибкий график.</p><div class="delivery-highlight">Минимальный заказ на доставку — от 3 000 ₽</div></div></div>
+
+<div class="personal-block"><span class="personal-icon">✨</span><h3>Персональное меню для вашего отеля</h3>
+<p>Мы готовы так же обсудить индивидуальное меню и удобное время поставки. Если гостям нужны блюда, которых нет в нашем стандартном списке — добавим их специально для вас, учтём уровень заведения и национальные предпочтения.</p>
+<div class="personal-features">
+<div class="personal-feature"><span class="feat-icon">📋</span><div class="feat-text"><strong>Индивидуальное меню</strong>Позиции по запросу гостей</div></div>
+<div class="personal-feature"><span class="feat-icon">🚚</span><div class="feat-text"><strong>Удобное время поставки</strong>Подстроим график под заселение</div></div>
+<div class="personal-feature"><span class="feat-icon">🎯</span><div class="feat-text"><strong>Под уровень заведения</strong>Адаптация под звёздность и формат</div></div>
+<div class="personal-feature"><span class="feat-icon">🤝</span><div class="feat-text"><strong>Партнёрские условия</strong>Долгосрочное сотрудничество на выгодных условиях</div></div>
+</div>
+<p style="margin-top:25px;font-weight:500;color:#b5502f;">Свяжитесь с нами — обсудим питание для ваших гостей:</p>
+<div class="contact-buttons">
+<a href="https://wa.me/79528100400" target="_blank" class="contact-btn btn-whatsapp"><span class="btn-icon">💬</span>WhatsApp</a>
+<a href="https://t.me/+79528100400" target="_blank" class="contact-btn btn-telegram"><span class="btn-icon">✈️</span>Telegram</a>
+<a href="https://vk.com/" target="_blank" class="contact-btn btn-vk"><span class="btn-icon">🔵</span>ВКонтакте</a>
+<a href="tel:+79528100400" class="contact-btn btn-phone"><span class="btn-icon">📞</span>+7 (952) 810-04-00</a>
+</div></div>
+
+<div class="disclaimer">🌿 <strong>Это ещё не всё.</strong> Наше меню живёт и растёт: блюда постоянно обновляются и дополняются. Актуальный список уточняйте при заказе.</div>
+</div>
+
+<!-- ===== ВСЁ МЕНЮ ===== -->
+<div id="all" class="menu-section">
+<div class="section-header"><h2>Всё меню — одним взглядом</h2><div class="divider"></div><p>Полный ассортимент для наглядного обзора: всё, что мы умеем и готовы готовить для вас</p></div>
+
+<div class="combo-section"><h3>🍱 Бизнес-ланчи</h3><p>Суп + основное блюдо + напиток на выбор</p>
+<div class="combo-grid">
+<div class="combo-card"><div class="combo-name">Ланч «Классический»</div><div class="combo-desc">Куриный суп с лапшой + Пюре с котлетой + напиток на выбор</div><div class="combo-price">390р</div></div>
+<div class="combo-card"><div class="combo-name">Ланч «Сытный»</div><div class="combo-desc">Борщ + Гречка с котлетой и грибным соусом + напиток на выбор</div><div class="combo-price">400р</div></div>
+<div class="combo-card"><div class="combo-name">Ланч «Итальянский»</div><div class="combo-desc">Сырный крем-суп + Макароны «Болоньезе» + напиток на выбор</div><div class="combo-price">440р</div></div>
+<div class="combo-card"><div class="combo-name">Ланч «Премиум»</div><div class="combo-desc">Солянка + Лазанья + напиток на выбор</div><div class="combo-price">540р</div></div>
+</div></div>
+
+<div class="drinks-block"><h4>🥤 Напиток к ланчу — на выбор</h4>
+<div class="drink-tags">
+<span class="drink-tag">Компот «Вишня + чёрная смородина»</span>
+<span class="drink-tag">Компот «Вишня»</span>
+<span class="drink-tag">Компот «Чёрная смородина»</span>
+<span class="drink-tag">Чай облепиховый</span>
+<span class="drink-tag">Чай ягодный</span>
+<span class="drink-tag">Чай травяной</span>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🌅</span>Завтраки</h3>
+<div class="menu-grid">
+<div class="menu-card"><div class="card-header"><div class="card-name">Шакшука</div><div class="card-price">220р <span class="card-weight">/ 250гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Яйца, брынза, зелень, помидоры, болгарский перец, лук, чеснок, специи</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Яичница с беконом и драником</div><div class="card-price">240р <span class="card-weight">/ 250гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Яйца, бекон, картошка, мука, лук</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сырники со сметаной (2 шт)</div><div class="card-price">150р <span class="card-weight">/ 120гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Творог, яйца, мука, сахар, сметана</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сырники со сметаной (3 шт)</div><div class="card-price">180р <span class="card-weight">/ 190гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Творог, яйца, мука, сахар, сметана</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Творожная запеканка</div><div class="card-price">180р <span class="card-weight">/ 160гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Творог, яйца, мука, вишня, сметана</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Блины с ветчиной и сыром</div><div class="card-price">160р <span class="card-weight">/ 200гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, яйца, молоко, ветчина, сыр, масло сливочное</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Блины с курицей, грибами и сыром</div><div class="card-price">170р <span class="card-weight">/ 200гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, яйца, молоко, сливочное масло, грибы, лук, курица, сыр</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🥪</span>Сэндвичи</h3>
+<div class="menu-grid">
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Цезарь»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, соус «Цезарь», пекинская капуста, томаты, курица, сыр</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Пепперони»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, колбаса «Пепперони», томаты, сыр, жареный лук-фри, белый соус</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Том Ям»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, соус «Том Ям», курица, пекинская капуста, томаты, сыр</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Ветчина и сыр»</div><div class="card-price">140р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, ветчина, сыр, горчичный соус, огурцы, томаты</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сэндвич «Буженина»</div><div class="card-price">150р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Хлеб, буженина, горчичный соус, маринованные огурцы, томаты</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🍲</span>Супы</h3>
+<div class="menu-grid">
+<div class="menu-card"><div class="card-header"><div class="card-name">Куриный суп с лапшой</div><div class="card-price">180р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Куриный бульон, домашняя лапша, куриное филе, морковь, лук, зелень, специи</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Борщ</div><div class="card-price">190р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Говядина, свёкла, капуста, картофель, морковь, лук, томатная паста, чеснок, сметана, зелень</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Солянка мясная</div><div class="card-price">220р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Говядина, колбасы копчёные, солёные огурцы, лук, томатная паста, маслины, лимон, сметана, каперсы</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Сырный крем-суп</div><div class="card-price">200р <span class="card-weight">/ 280гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Плавленый сыр, сливки, картофель, морковь, лук, куриный бульон, гренки, зелень</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Хашлама</div><div class="card-price">280р <span class="card-weight">/ 350гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Говядина, картофель, баклажаны, томаты, болгарский перец, лук, чеснок, зелень, специи</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🥗</span>Салаты</h3>
+<div class="menu-grid">
+<div class="menu-card"><div class="card-header"><div class="card-name">Салат «Цезарь»</div><div class="card-price">250р <span class="card-weight">/ 230гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Айсберг, томаты, яйца, сыр, курица, сухари, соус «Цезарь»</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Салат с тунцом</div><div class="card-price">270р <span class="card-weight">/ 230гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Айсберг, томаты, огурцы, тунец, кукуруза, сыр, яйца, соус ореховый</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Салат «Оливье с курицей»</div><div class="card-price">180р <span class="card-weight">/ 210гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Морковь, картофель, горох зелёный, курица, маринованные огурцы, яйца, белый соус</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🍽️</span>Горячие блюда</h3>
+<div class="menu-grid">
+<div class="menu-card"><div class="card-header"><div class="card-name">Лазанья</div><div class="card-price">300р <span class="card-weight">/ 280гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Листы лазаньи, сельдерей, чеснок, лук, морковь, зелень, сыр, томатный соус, свинина, говядина</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Спагетти «Карбонара»</div><div class="card-price">270р <span class="card-weight">/ 270гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Спагетти, бекон, сливки, яйца, пармезан</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Спагетти с куриными тефтелями в грибном соусе</div><div class="card-price">260р <span class="card-weight">/ 270гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Спагетти, курица, лук, яйца, сливки, грибы, чеснок, пармезан</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Картофель по-деревенски с котлетой по-французски</div><div class="card-price">260р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, курица, лук, яйца, томаты, майонез, сыр, маринованные огурцы</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Жареный рис с курицей и яйцом</div><div class="card-price">260р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Рис, яйца, курица, кукуруза, лук зелёный, соевый соус, кунжут, рисовый уксус</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Гречка с котлетой и грибным соусом</div><div class="card-price">250р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Гречневая крупа, курица, яйца, лук, грибы, чеснок, сливки</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Запечённый картофель с бифштексом</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, курица, яйца, лук, бальзамический уксус</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Макароны «Болоньезе»</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Макароны, томатный соус, курица, лук, сельдерей, чеснок, сыр, зелень</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Удон с курицей в кисло-сладком соусе</div><div class="card-price">260р <span class="card-weight">/ 300гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Лапша удон, курица, пекинская капуста, лук, морковь, болгарский перец, чеснок, кунжут, кисло-сладкий соус</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Пюре с котлетой куриной</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, масло сливочное, молоко, курица, яйца, лук</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Пюре с митболами в томатном соусе</div><div class="card-price">250р <span class="card-weight">/ 290гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Картофель, томатный соус, свинина, говядина, лук, яйца, молоко, сливочное масло, зелень</div></div>
+</div></div>
+
+<div class="category-block"><h3 class="category-title"><span class="cat-icon">🍰</span>Десерты</h3>
+<div class="menu-grid">
+<div class="menu-card"><div class="card-header"><div class="card-name">Чизкейк «Сан-Себастьян»</div><div class="card-price">190р <span class="card-weight">/ 140гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Сливки, яйца, творожный сыр, ваниль, крахмал, сахар</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Брауни с солёной карамелью</div><div class="card-price">170р <span class="card-weight">/ 130гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Шоколад, сливочное масло, какао, яйца, сахар, сливки, соль</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Меренговый рулет</div><div class="card-price">180р <span class="card-weight">/ 130гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Сахар, яйца, крахмал, творожный сыр, сливки, чёрная смородина, лаванда</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Лимонный пирог</div><div class="card-price">170р <span class="card-weight">/ 150гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, сливочное масло, яйца, лимон, сахар</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Морковный торт</div><div class="card-price">160р <span class="card-weight">/ 160гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мука, сахар, морковь, яйца, корица, орехи, разрыхлитель, творожный сыр, сливки, ананас</div></div>
+<div class="menu-card"><div class="card-header"><div class="card-name">Маковый торт</div><div class="card-price">160р <span class="card-weight">/ 150гр</span></div></div><div class="card-ingredients"><span>Состав:</span> Мак, яйца, сахар, мука, сливки, ваниль, сахарный сироп, коньяк</div></div>
+</div>
+<div class="note-block">🍰 <strong>Десерты — отдельная история.</strong> Мы готовы собрать большой спектр десертов под ваше заведение: от нежной классики до авторских новинок. Состав, подачу и объём обсудим отдельно.</div>
+</div>
+
+<div class="disclaimer">🌿 <strong>Это ещё не всё.</strong> Наше меню живёт и растёт: блюда постоянно обновляются и дополняются. Актуальный список уточняйте при заказе.</div>
+</div>
+
+<footer class="footer">
+<div class="footer-name">ИП Телегин Артём Романович</div>
+<p>📞 <a href="tel:+79528100400">+7 (952) 810-04-00</a> — для заказа</p>
+<div class="footer-contacts">
+<a href="https://wa.me/79528100400" target="_blank">💬 WhatsApp</a>
+<a href="https://t.me/+79528100400" target="_blank">✈️ Telegram</a>
+<a href="https://vk.com/" target="_blank">🔵 ВКонтакте</a>
+</div>
+<p class="footer-note">🚗 Доставка от 3 000 ₽ · Персональное меню и время поставки обсудим отдельно · 🌿 Меню постоянно обновляется — уточняйте при заказе</p>
+<p style="margin-top:15px;opacity:.5;">© 2026 Все права защищены</p>
+</footer>
+
+<script>
+function showTab(tabId){
+document.querySelectorAll('.menu-section').forEach(s=>s.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+document.getElementById(tabId).classList.add('active');
+event.currentTarget.classList.add('active');
+window.scrollTo({top:200,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
